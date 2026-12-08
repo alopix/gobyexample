@@ -1,0 +1,40 @@
+name: Build EPUB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  epub:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build the site
+        run: tools/build
+
+      - name: Install Calibre
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y calibre
+
+      - name: Convert site to EPUB
+        run: |
+          ebook-convert public/index.html go-by-example.epub \
+            --title "Go by Example" \
+            --authors "Mark McGranaghan & Eli Bendersky" \
+            --language en
+
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: go-by-example-epub
+          path: go-by-example.epub
