@@ -26,13 +26,41 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y calibre
 
+      - name: Create ebook stylesheet
+        run: |
+          cat > kindle.css <<'EOF'
+          body {
+            width: auto !important;
+            max-width: none !important;
+            margin: 0 0.5em !important;
+            line-height: 1.35;
+          }
+
+          pre {
+            white-space: pre-wrap !important;
+            overflow-wrap: break-word;
+            font-size: 0.82em;
+            line-height: 1.2;
+          }
+
+          code {
+            font-family: monospace;
+          }
+
+          img {
+            max-width: 100%;
+            height: auto;
+          }
+          EOF
+
       - name: Convert site to EPUB
         run: |
           ebook-convert public/index.html go-by-example.epub \
             --title "Go by Example" \
             --authors "Mark McGranaghan & Eli Bendersky" \
-            --language en
-
+            --language en \
+            --filter-css float,width,max-width,min-width,position,left,right \
+            --extra-css kindle.css
 
       - uses: actions/upload-artifact@v7
         with:
