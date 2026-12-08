@@ -41,7 +41,8 @@ jobs:
             --to=epub3 \
             --output=go-by-example.epub \
             --metadata="title:Go by Example" \
-            --metadata='author: ["Mark McGranaghan", "Eli Bendersky"]'
+            --metadata='author: ["Mark McGranaghan", "Eli Bendersky"]' \
+            --css=kindle.css
 
       - uses: actions/upload-artifact@v7
         with:
