@@ -18,49 +18,27 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Build the site
+      - name: Build site
         run: tools/build
+
+      - name: Create reflowed EPUB source
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install beautifulsoup4
+          .venv/bin/python tools/build_epub.py
 
       - name: Install Calibre
         run: |
           sudo apt-get update
           sudo apt-get install -y calibre
 
-      - name: Create ebook stylesheet
+      - name: Convert to EPUB
         run: |
-          cat > kindle.css <<'EOF'
-          body {
-            width: auto !important;
-            max-width: none !important;
-            margin: 0 0.5em !important;
-            line-height: 1.35;
-          }
-
-          pre {
-            white-space: pre-wrap !important;
-            overflow-wrap: break-word;
-            font-size: 0.82em;
-            line-height: 1.2;
-          }
-
-          code {
-            font-family: monospace;
-          }
-
-          img {
-            max-width: 100%;
-            height: auto;
-          }
-          EOF
-
-      - name: Convert site to EPUB
-        run: |
-          ebook-convert public/index.html go-by-example.epub \
+          ebook-convert public/epub-book.html go-by-example.epub \
             --title "Go by Example" \
             --authors "Mark McGranaghan & Eli Bendersky" \
             --language en \
-            --filter-css float,width,max-width,min-width,position,left,right \
-            --extra-css kindle.css
+            --extra-css epub.css
 
       - uses: actions/upload-artifact@v7
         with:
