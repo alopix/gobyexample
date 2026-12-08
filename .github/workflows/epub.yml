@@ -26,19 +26,23 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install beautifulsoup4
           .venv/bin/python tools/build_epub.py
-
-      - name: Install Calibre
+      
+      - name: Install Pandoc
         run: |
-          sudo apt-get update
-          sudo apt-get install -y calibre
+          if ! command -v pandoc >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y pandoc
+          fi
 
       - name: Convert to EPUB
         run: |
-          ebook-convert public/epub-book.html go-by-example.epub \
-            --title "Go by Example" \
-            --authors "Mark McGranaghan & Eli Bendersky" \
-            --language en \
-            --extra-css epub.css
+          pandoc public/epub-book.html \
+            --from=html \
+            --to=epub3 \
+            --output=go-by-example.epub \
+            --metadata="title:Go by Example" \
+            --metadata='author: ["Mark McGranaghan", "Eli Bendersky"]' \
+            --css=epub.css
 
       - uses: actions/upload-artifact@v7
         with:
