@@ -1,8 +1,3 @@
-.title-page {
-  page-break-after: always;
-  break-after: page;
-}
-
 .code-group {
   margin: 0.7em 0;
   padding: 0.45em 0.65em;
@@ -14,9 +9,14 @@
 .code-group pre {
   margin: 0;
   padding: 0.2em 0;
+  font-size: 0.9em;
   border: 0;
   background: transparent;
   color: inherit;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+
+.code-group pre code {
+  font-size: 1em;
 }
