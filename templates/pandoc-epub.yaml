@@ -6,7 +6,7 @@ input-files:
 output-file: ${.}/../go-by-example.epub
 
 css:
-  - ${.}/../kindle.css
+  - ${.}/epub.css
 
 epub-cover-image: ${.}/../public/epub-cover.jpg
 epub-title-page: true
