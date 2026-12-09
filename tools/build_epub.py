@@ -48,11 +48,6 @@ parts = [
     '<html lang="en">',
     '<head><meta charset="utf-8"><title>Go by Example</title></head>',
     '<body>',
-    '<div class="title-page">',
-    '<h1>Go by Example</h1>',
-    '<p>By Mark McGranaghan and Eli Bendersky.</p>',
-    '<p>Licensed under CC BY 3.0.</p>',
-    '</div>',
 ]
 
 for page, source_url in find_example_pages():

@@ -44,8 +44,9 @@ jobs:
             --metadata='author: ["Mark McGranaghan", "Eli Bendersky"]' \
             --metadata="lang:en" \
             --metadata="rights:Licensed under CC BY 3.0" \
-            --css=kindle.css \
-            --epub-title-page=false \
+            --css=templates/kindle.css \
+            --epub-cover-image=public/epub-cover.jpg \
+            --epub-title-page=true \
             --toc \
             --toc-depth=2 \
             --split-level=2
