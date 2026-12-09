@@ -36,20 +36,7 @@ jobs:
 
       - name: Convert to EPUB
         run: |
-          pandoc public/epub-book.html \
-            --from=html \
-            --to=epub3 \
-            --output=go-by-example.epub \
-            --metadata="title:Go by Example" \
-            --metadata='author: ["Mark McGranaghan", "Eli Bendersky"]' \
-            --metadata="lang:en" \
-            --metadata="rights:Licensed under CC BY 3.0" \
-            --css=templates/kindle.css \
-            --epub-cover-image=public/epub-cover.jpg \
-            --epub-title-page=true \
-            --toc \
-            --toc-depth=2 \
-            --split-level=2
+          pandoc --defaults=templates/pandoc-epub.yaml
 
 
 

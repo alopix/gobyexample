@@ -1,0 +1,24 @@
+from: html
+to: epub3
+
+input-files:
+  - ${.}/../public/epub-book.html
+output-file: ${.}/../go-by-example.epub
+
+css:
+  - ${.}/../kindle.css
+
+epub-cover-image: ${.}/../public/epub-cover.jpg
+epub-title-page: true
+
+toc: true
+toc-depth: 2
+split-level: 2
+
+metadata:
+  title: Go by Example
+  author:
+    - Mark McGranaghan
+    - Eli Bendersky
+  lang: en
+  rights: Licensed under CC BY 3.0
